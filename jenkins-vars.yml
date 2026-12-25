@@ -3,7 +3,7 @@
 # jenkins variables
 project_name: docker-oscam
 external_type: na
-custom_version_command: "curl -s https://git.streamboard.tv/api/v4/projects/11/repository/tags | jq -r '.[0].name'"
+custom_version_command: "git clone --depth 1 https://git.streamboard.info/common/oscam >/dev/null 2>&1 && cd oscam && git tag --sort=-creatordate | head -n 1"
 release_type: stable
 release_tag: latest
 ls_branch: master

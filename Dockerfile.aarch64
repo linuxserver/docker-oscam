@@ -31,15 +31,14 @@ RUN \
     pcsc-lite \
     pcsc-lite-libs && \
   echo "**** compile oscam ****" && \
-  if [ -z ${OSCAM_VERSION+x} ]; then \
-    OSCAM_VERSION=$(curl -s https://git.streamboard.tv/api/v4/projects/11/repository/tags | jq -r '.[0].name'); \
-  fi && \
   git clone \
-    --branch "${OSCAM_VERSION}" \
-    --depth 1 \
-    https://git.streamboard.tv/common/oscam \
+    https://git.streamboard.info/common/oscam.git/ \
     /tmp/oscam && \
   cd /tmp/oscam && \
+  if [ -z ${OSCAM_VERSION+x} ]; then \
+    OSCAM_VERSION=$(git tag --sort=-creatordate | head -n 1); \
+  fi && \
+  git checkout "${OSCAM_VERSION}" && \
   ./config.sh \
     --enable all \
     --disable \

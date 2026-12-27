@@ -206,7 +206,7 @@ pipeline {
       steps{
         script{
           env.EXT_RELEASE = sh(
-            script: ''' git clone --depth 1 https://git.streamboard.info/common/oscam >/dev/null 2>&1 && cd oscam && git tag --sort=-creatordate | head -n 1 && cd .. && rm -rf oscam ''',
+            script: ''' git ls-remote --tags --refs --sort=-v:refname https://git.streamboard.info/common/oscam.git | sed -E 's|.*refs/tags/([0-9]*).*|\\1|g' | head -n 1 ''',
             returnStdout: true).trim()
             env.RELEASE_LINK = 'custom_command'
         }
